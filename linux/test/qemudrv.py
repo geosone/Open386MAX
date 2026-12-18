@@ -75,7 +75,13 @@ class Monitor:
         out = self.cmd('xp /2000hx 0xb8000')
         chars = []
         for line in out.splitlines():
-            if ':' not in line or not line.strip().startswith('00000000000b8'):
+            # (QEMU 11 prints "000b8000:", older ones "00000000000b8000:")
+            head = line.split(':', 1)[0].strip()
+            try:
+                addr = int(head, 16)
+            except ValueError:
+                continue
+            if ':' not in line or not 0xb8000 <= addr < 0xb8000 + 4000:
                 continue
             for w in line.split(':', 1)[1].split():
                 v = int(w, 16) & 0xFF
