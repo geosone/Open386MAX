@@ -116,7 +116,8 @@ build/kwtest/compare.md puts the values side by side.
 | FreeDOS/DR DOS line prefixes (1?DEVICE=, !, ?) and FreeDOS memory managers in STRIPMGR.LST | yes | linux/test/maxnames.sh freedos-menu |
 | Shadow DRAM map (386MAX/SHADOWRAM.TXT:  386MAX, MAXIMIZE, ASQ) | part | by hand:  QEMU pc and q35, ASQ report and snapshot (linux/test/asq.sh); no real hardware yet |
 | CSM option ROM space ($EFI):  386MAX, MAXIMIZE, ASQ | yes | linux/test/csmuma.sh (CSMFAKE.SYS:  free option ROM space used, never the UMA, also with a wrong checksum; ASQ finds the table; CSMWRAP=:  through OVMF and CSMWrap) |
-| STRIPMGR, ASQ, QMT, ROMSRCH, XLAT, MEMLIMIT, EXTRADOS, RAMBASIC | no | |
+| MEMLIMIT (XMS=, EMS= limits, REMOVE) | yes | linux/test/memlimit.sh (MS-DOS 6.22, MEM /C) |
+| STRIPMGR, ASQ, QMT, ROMSRCH, XLAT, EXTRADOS, RAMBASIC | no | |
 | Windows programs (MAXMETER, TOOLBOX, ...) | no | |
 
 ## Environments
