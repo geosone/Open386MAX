@@ -54,3 +54,4 @@ QPI/QPITIMER  needs=qpi
 QPI/QPICRT    needs=qpi
 QPI/QPIVID    needs=qpi
 QPI/QPIPROT   needs=qpi
+QPI/QPIALL    needs=qpi

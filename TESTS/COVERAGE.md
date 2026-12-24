@@ -39,7 +39,7 @@ The results for every memory manager on every DOS:  docs/testmatrix.md.
 | HDPMI vendor API | 5, 6, 7, 8, 9 | yes | DPMI/HDPAPI, HDPTRAP, HDPSHR |
 | INT 33h | 0Ch, 12h, 18h, 19h in protected mode | yes | DPMI/MOUSE12, MOUSE18 (mouse driver) |
 | QPI | see TESTS/README.md | yes | QPI/* |
-| QPI | functions of the QEMM manual not yet checked | part | planned QPI/QPIALL |
+| QPI | functions of the QEMM manual 386MAX does not implement:  CF=1, QPI still works | yes | QPI/QPIALL (the implemented ones are checked by the other QPI tests) |
 
 ## V86 monitor and BIOS
 

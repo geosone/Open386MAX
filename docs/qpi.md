@@ -83,7 +83,7 @@ its registers.
 `TESTS/QPI`: `QPITEST` (detection, information functions), `QPITRAP`
 (ports), `QPIMISC` (1B07h, 1E03h/1E04h, 22h, 23h, 28h, 2Ah), `QPICTX`
 (contexts, 0Ah, 0Bh, 0Fh), `QPIIRQ` (1Ch), `QPITIMER` (15h), `QPICRT`
-(0Dh/0Eh), `QPIVID` (13h), `QPIPROT` (14h); `VCPI/VCPIMAP` (VCPI in a
+(0Dh/0Eh), `QPIVID` (13h), `QPIPROT` (14h), `QPIALL` (the functions not implemented fail with CF=1); `VCPI/VCPIMAP` (VCPI in a
 context).  Run them with `linux/test/suite.py`; the
 `qemm` profile runs them on QEMM 97 for comparison (local image only).
 
