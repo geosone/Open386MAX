@@ -8,6 +8,7 @@ max/DPMILEAK             PASS
 max/DPMIMISC             PASS
 max/EMSFUNC              PASS
 max/EMSMORE              PASS
+max/ESPHI                PASS
 max/EXEC32               PASS
 max/HDPAPI               PASS
 max/HDPSHR               PASS
@@ -29,6 +30,7 @@ max/QPICTX               PASS
 max/QPIIRQ               PASS
 max/QPIMISC              PASS
 max/QPIPROT              PASS
+max/QPIALL               PASS
 max/QPITEST              PASS
 max/QPITIMER             PASS
 max/QPITRAP              PASS
@@ -43,6 +45,7 @@ max/VCPIMAP              PASS
 max/VDSFUNC              PASS
 max/XLAT32               PASS
 max/XMS35                PASS
+max/XMS35PM              PASS
 max/XMSFUNC              PASS
 max/XMSLOCK              PASS
 max/XMSMAP               PASS

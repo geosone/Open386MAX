@@ -8,6 +8,7 @@ max/DPMILEAK             PASS
 max/DPMIMISC             PASS
 max/EMSFUNC              PASS
 max/EMSMORE              PASS
+max/ESPHI                PASS
 max/EXEC32               PASS
 max/HDPAPI               PASS
 max/HDPSHR               PASS
