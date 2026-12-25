@@ -56,8 +56,12 @@ FreeDOS and DR DOS put prefixes on the keyword of a CONFIG.SYS line:
 the MultiConfig parser see the keyword.  STRIPMGR takes out a memory
 manager on every choice, because 386MAX goes into a line for all of them.
 MAXIMIZE leaves the lines of the other choices alone (`cfg_forme`).  Not
-handled:  DR DOS SWITCH=, GOTO and :labels (all lines are taken as
-active), a blank after `?` or `!`.
+handled:  a blank after `?` or `!`, backward GOTOs.  DR DOS `GOTO label`
+and `GOTO %CONFIG%` skip the lines up to `:label` (`cfg_flow`, QUILIB/MBPARSE.C;
+`CONFIG=` as the choice, unset:  `GOTO %CONFIG%` skips nothing); MAXIMIZE
+leaves the skipped lines alone.  `SWITCH=` itself is an ordinary line.  Test:
+linux/test/cfgflow.sh (on the host, the functions cut out of the source);
+not run on a real DR DOS boot yet.
 
 STRIPMGR.LST knows the FreeDOS memory managers HIMEMX, HIMEMSX, JEMMEX
 and JEMM386.  Test:  the case freedos-menu of linux/test/maxnames.sh

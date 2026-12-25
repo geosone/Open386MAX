@@ -1061,14 +1061,66 @@ unsigned cfg_keyword (char *tok)
 } // cfg_keyword ()
 
 
+static char flow_skip[24];	// the label a DR DOS GOTO is skipping to
+
+void cfg_flow_reset (void)
+{
+	flow_skip[0] = '\0';
+} // cfg_flow_reset ()
+
+
+static int cfg_flow (char _far *line)
+// DR DOS GOTO and :label lines.  A GOTO skips every line up to its label
+// ("GOTO %CONFIG%":  the label is the choice in CONFIG=); the GOTO line
+// itself and the label line stay.  FALSE for a line that is skipped.
+// Only forward jumps (the file is read once).
+{
+	char lab[24], *env;
+	int i;
+
+	while (*line == ' ' || *line == '\t') line++;
+	if (flow_skip[0]) {
+	  if (*line == ':') {
+	    for (i = 0; i < sizeof (lab) - 1 && line[i+1] && line[i+1] != ' ' &&
+		line[i+1] != '\t'; i++) lab[i] = line[i+1];
+	    lab[i] = '\0';
+	    if (!stricmp (lab, flow_skip)) {
+	      flow_skip[0] = '\0';
+	      return (1);
+	    }
+	  }
+	  return (0);
+	}
+	if ((line[0] == 'G' || line[0] == 'g') && (line[1] == 'O' || line[1] == 'o') &&
+	    (line[2] == 'T' || line[2] == 't') && (line[3] == 'O' || line[3] == 'o') &&
+	    (line[4] == ' ' || line[4] == '\t')) {
+	  for (line += 5; *line == ' ' || *line == '\t'; line++);
+	  for (i = 0; i < sizeof (lab) - 1 && line[i] && line[i] != ' ' &&
+		line[i] != '\t'; i++) lab[i] = line[i];
+	  lab[i] = '\0';
+	  if (lab[0] == ':') memmove (lab, lab + 1, strlen (lab));
+	  if (!stricmp (lab, "%CONFIG%")) {
+	    if (!(env = getenv ("CONFIG")) || !*env) return (1); // unknown:  all
+	    _fstrncpy (flow_skip, (char _far *) env, sizeof (flow_skip) - 1);
+	    flow_skip[sizeof (flow_skip) - 1] = '\0';
+	  }
+	  else strcpy (flow_skip, lab);
+	}
+	return (1);
+} // cfg_flow ()
+
+
 int cfg_forme (char _far *line)
 // FALSE for a FreeDOS "12?" line that isn't for the menu choice in
-// CONFIG= (0 without a menu, as the kernel's MenuSelected).
+// CONFIG= (0 without a menu, as the kernel's MenuSelected), and for a
+// DR DOS line that a GOTO before it skips (cfg_flow_reset () before the
+// first line).
 {
 	char tok[16], *env;
 	unsigned menus;
 	int i, choice = 0;
 
+	if (!cfg_flow (line)) return (0);
 	while (*line == ' ' || *line == '\t') line++;
 	for (i = 0; i < sizeof (tok) - 1 && line[i] && line[i] != ' ' &&
 		line[i] != '\t' && line[i] != '='; i++) tok[i] = line[i];

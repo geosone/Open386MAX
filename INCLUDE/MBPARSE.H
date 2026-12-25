@@ -157,6 +157,10 @@ unsigned cfg_keyword (char *tok);
 /* made at boot (the kernel puts it in CONFIG=). */
 int cfg_forme (char _far *line);
 
+/* Call before the first line:  DR DOS "GOTO label" / "GOTO %CONFIG%" skip */
+/* the lines up to :label (cfg_forme returns FALSE for them). */
+void cfg_flow_reset (void);
+
 /* Parse CONFIG.SYS into specified output file for selected section owner. */
 /* Use callback to determine if a line can stay in a common or included */
 /* section.  Calls menu_parse() if not already done. */

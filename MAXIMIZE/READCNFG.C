@@ -314,6 +314,7 @@ CONFIGSYS_ERR:
 	p = cfg;
 
 	cfg->visible = 1;	/* Assume it's visible */
+	cfg_flow_reset ();	/* DR DOS GOTO and :labels */
 	if (!cfg_forme (pbuff)) {	/* FreeDOS 1? line of another choice */
 	  cfg->MBtype = ID_REM;
 	  cfg->visible = 0;
